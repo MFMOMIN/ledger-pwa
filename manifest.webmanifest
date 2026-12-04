@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Ledger — Personal Finance",
+  "short_name": "Ledger",
+  "description": "Private offline personal finance tracker",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f7f5",
+  "theme_color": "#f6f7f5",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
+
