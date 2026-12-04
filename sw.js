@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ledger-offline-v1';
+const CACHE_NAME = 'ledger-offline-v2';
 const APP_FILES = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {
@@ -17,17 +17,23 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
-  event.respondWith(fetch(request).then(async response => {
-    if (response.ok) {
-      const copy = response.clone();
-      await caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-    }
-    return response;
-  }).catch(async () => {
+  event.respondWith((async () => {
     const cached = await caches.match(request);
-    if (cached) return cached;
-    if (request.mode === 'navigate') return caches.match('./index.html');
-    return Response.error();
-  }));
+    try {
+      const response = await fetch(request);
+      if (response.ok) {
+        const copy = response.clone();
+        await caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+        return response;
+      }
+      if (cached) return cached;
+      if (request.mode === 'navigate') return (await caches.match('./index.html')) || response;
+      return response;
+    } catch {
+      if (cached) return cached;
+      if (request.mode === 'navigate') return await caches.match('./index.html') || Response.error();
+      return Response.error();
+    }
+  })());
 });
 
