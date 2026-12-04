@@ -33,3 +33,13 @@ When you connect a device, Ledger checks the sheet first and loads it if it alre
 - Use **Mark paid** on an EMI to subtract one payment from its outstanding balance, reduce payments remaining, and move its due date forward by one month.
 - This is a personal tracking tool, not an accounting or loan-servicing system. It does not calculate interest amortization; EMI payments reduce the entered outstanding balance by the entered EMI amount.
 
+
+
+## Use Ledger fully offline on Android
+
+1. Keep the GitHub Pages site published while installing and updating the app.
+2. Open the site in Chrome while online, wait for it to finish loading, then tap **Install app** or use Chrome's menu and choose **Install app**.
+3. Open Ledger from the new home-screen icon. After the first successful load, the app shell is cached on this phone and your records are stored in this browser's local storage.
+4. To check offline mode, open Ledger from the icon, then turn on Airplane mode. Offline edits stay on this phone. Google Sheets sync needs internet.
+
+If the site is unpublished, its web link returns 404 and a new phone cannot install it. An already installed app can still open its cached shell after it has received the offline update. Do not clear Chrome site data or uninstall Ledger if you need the locally stored records.
