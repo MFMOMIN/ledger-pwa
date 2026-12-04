@@ -14,7 +14,15 @@
   const fmtDate = d => d ? new Date(`${d}T00:00:00`).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}) : '—';
   function loadData(){try{return JSON.parse(localStorage.getItem(KEY))||{transactions:[],loans:[]}}catch{return {transactions:[],loans:[]}}}
   function persist(sync=true){localStorage.setItem(KEY,JSON.stringify(data));render();if(sync&&settings.sync&&settings.endpoint){localStorage.setItem(PENDING_SYNC,'1');syncData('save')}}
-  function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
+  function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),4200)}
+  let installPromptEvent=null;
+  window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPromptEvent=event});
+  $('#install-app').onclick=async()=>{
+    if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone){toast('Ledger is already installed on this device.');return}
+    if(installPromptEvent){installPromptEvent.prompt();await installPromptEvent.userChoice;installPromptEvent=null;return}
+    const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+    toast(isIOS?'Tap Share, then “Add to Home Screen”.':'Open browser menu ⋮ and choose “Install app” or “Add to Home screen”.');
+  };
   function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
   function currentMonth(){return today().slice(0,7)}
   function monthLabel(key,short=false){return new Date(`${key}-01T00:00:00`).toLocaleDateString('en-IN',{month:short?'short':'long',year:'numeric'})}
