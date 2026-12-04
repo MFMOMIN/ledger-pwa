@@ -42,4 +42,4 @@ When you connect a device, Ledger checks the sheet first and loads it if it alre
 3. Open Ledger from the new home-screen icon. After the first successful load, the app shell is cached on this phone and your records are stored in this browser's local storage.
 4. To check offline mode, open Ledger from the icon, then turn on Airplane mode. Offline edits stay on this phone. Google Sheets sync needs internet.
 
-If the site is unpublished, its web link returns 404 and a new phone cannot install it. An already installed app can still open its cached shell after it has received the offline update. Do not clear Chrome site data or uninstall Ledger if you need the locally stored records.
+If the site link shows 404, restore it under **Repository → Settings → Pages** by choosing **Deploy from a branch**, branch **main**, folder **/(root)**, then **Save**. If the site is unpublished, its web link returns 404 and a new phone cannot install it. An already installed app can still open its cached shell after it has received the offline update. Do not clear Chrome site data or uninstall Ledger if you need the locally stored records.
