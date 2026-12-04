@@ -81,3 +81,5 @@ th{font-size:10px;color:#58675e}td{font-size:12px;color:#435148}
 
 .install-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 12px;color:#315e45;font-weight:700}
 @media(max-width:550px){.install-button{min-height:40px;padding:0 9px;font-size:11px}.small-avatar{display:none}}
+
+@media(max-width:550px){.sidebar>.nav-label{display:none!important}}
