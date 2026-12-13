@@ -87,3 +87,5 @@ th{font-size:10px;color:#58675e}td{font-size:12px;color:#435148}
 
 
 
+
+.page-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.page-actions .button{white-space:nowrap}@media(max-width:640px){#page-investments .page-heading{align-items:flex-start;flex-direction:column}.page-actions{justify-content:flex-start;gap:5px}.page-actions .button{padding:0 7px;font-size:10px}}
