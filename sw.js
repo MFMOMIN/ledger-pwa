@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ledger-offline-v16';
+const CACHE_NAME = 'ledger-offline-v17';
 const APP_FILES = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {
